@@ -1,0 +1,293 @@
+{
+    "date": "06.12.2026",
+    "entries": [
+        {
+            "quadrant": 1,
+            "ring": 0,
+            "label": "Data Mesh",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 0,
+            "label": "Data Lakehouse",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 0,
+            "label": "Self-service BI",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 0,
+            "label": "Event-Driven Architecture",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 1,
+            "label": "Data Lineage",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 3,
+            "label": "ESB (сервисная шина)",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 1,
+            "ring": 3,
+            "label": "Data Warehouse",
+            "active": true,
+            "moved": 0
+        },
+
+
+
+
+        
+        {
+            "quadrant": 2,
+            "ring": 0,
+            "label": "Apache Kafka",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 0,
+            "label": "Yandex Object Storage",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 0,
+            "label": "Postgres",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "ClickHouse",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "APISIX",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "DataHub",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Dremio",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Apache Iceberg",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Project Nessie",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Apicurio Registry",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Keycloak",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "KUMA (Kaspersky SIEM)",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
+            "label": "Yandex Lockbox",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 2,
+            "label": "Greenplum",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 2,
+            "label": "ElasticSearch",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 2,
+            "label": "Yandex MetaData Hub",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 3,
+            "label": "SQL Server",
+            "active": true,
+            "moved": 0
+        },
+
+
+
+
+        
+        {
+            "quadrant": 3,
+            "ring": 1,
+            "label": "Apache Airflow",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 1,
+            "label": "Apache Spark",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 1,
+            "label": "DataLens",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 2,
+            "label": "Apache Flink",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 2,
+            "label": "Apache NiFi",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 2,
+            "label": "dbt",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 3,
+            "label": "Apache Camel",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 3,
+            "label": "Power BI",
+            "active": true,
+            "moved": 0
+        },
+
+
+        
+
+
+        {
+            "quadrant": 0,
+            "ring": 0,
+            "label": "Python",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 0,
+            "label": "Golang",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 0,
+            "label": "Java",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 1,
+            "label": "Kotlin",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 1,
+            "label": "TypeScript",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 2,
+            "label": "Kafka Streams",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 0,
+            "ring": 3,
+            "label": "PowerBuilder",
+            "active": true,
+            "moved": 0
+        }
+    ]
+}

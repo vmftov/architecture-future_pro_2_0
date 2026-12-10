@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=utf-8">
+<meta name="description" content="Zalando Tech Radar: a tool to visualize technology choices, inspire and support Engineering teams at Zalando to pick the best technologies for new projects">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zalando Tech Radar</title>
+<link rel="shortcut icon" href="https://www.zalando.de/favicon.ico">
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="radar.js"></script>
+
+<link rel="stylesheet" href="radar.css">
+</head>
+
+<body>
+
+<svg id="radar"></svg>
+
+<script>
+fetch('./config.json').then(function(response) {
+  return response.json();
+}).then(function(data) {
+  radar_visualization({
+    repo_url: "",
+    title: "Будущее 2.0 - технологический радар в части обработки данных на горизонте 3 лет",
+    date: data.date,
+    quadrants: [
+      { name: "Языки и фреймворки" },
+      { name: "Паттерны и практики" },
+      { name: "Платформы" },
+      { name: "Инструменты" },
+    ],
+    rings: [
+      { name: "Adopt", color: "#5ba300" },
+      { name: "Trial", color: "#009eb0" },
+      { name: "Assess", color: "#c7ba00" },
+      { name: "Hold", color: "#e09b96" }
+    ],
+    entries: data.entries
+  });
+}).catch(function(err) {
+  console.log('Error loading config.json', err);
+});
+</script>
+
+</body>
+</html>
