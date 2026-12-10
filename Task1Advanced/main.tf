@@ -1,17 +1,27 @@
+# network ################################
+
+resource "yandex_vpc_network" "network-1" {
+  name = var.network_name
+}
+
+resource "yandex_vpc_subnet" "subnet-1" {
+  name           = "${var.network_name}-subnet"
+  zone           = var.zone
+  network_id     = yandex_vpc_network.network-1.id
+  v4_cidr_blocks = var.subnet_v4_cidr_blocks
+}
+
+# vm_module ##############################
+
 module "vm_module" {
   source = "./modules/vm"
 
   zone = var.zone
 
-  network_name          = var.network_name
-  subnet_name           = var.subnet_name
-  nat                   = var.nat
-  subnet_v4_cidr_blocks = var.subnet_v4_cidr_blocks
+  subnet_id = yandex_vpc_subnet.subnet-1.id
+  nat       = var.nat
 
-  disk_name         = var.disk_name
-  disk_image_family = var.disk_image_family
-  disk_type         = var.disk_type
-  disk_size         = var.disk_size
+  disk = var.disk
 
   vm_name     = var.vm_name
   platform_id = var.platform_id

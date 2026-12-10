@@ -35,15 +35,9 @@ variable "ssh_keys" {
 
 # network ################################
 
-variable "network_name" {
+variable "subnet_id" {
   type        = string
-  description = "Имя сети"
-  default     = "network1"
-}
-
-variable "subnet_name" {
-  type        = string
-  description = "Имя подсети"
+  description = "Идентификатор подсети"
 }
 
 variable "nat" {
@@ -52,33 +46,14 @@ variable "nat" {
   default     = true
 }
 
-variable "subnet_v4_cidr_blocks" {
-  type        = list(string)
-  description = "Список блоков внутренних IPv4-адресов"
-  default     = ["192.168.10.0/24"]
-}
-
 # disk ###################################
 
-variable "disk_name" {
-  type        = string
-  description = "Имя загрузочного диска"
-}
-
-variable "disk_image_family" {
-  type        = string
-  description = "ОС загрузочного диска"
-  default     = "ubuntu-2204-lts"
-}
-
-variable "disk_type" {
-  type        = string
-  description = "Тип загрузочного диска"
-  default     = "network-ssd"
-}
-
-variable "disk_size" {
-  type        = number
-  description = "Размер загрузочного диска"
-  default     = 10
+variable "disk" {
+  description = "Конфигурация загрузочного диска"
+  type = object({
+    name         = string
+    image_family = optional(string, "ubuntu-2204-lts")
+    type         = optional(string, "network-ssd")
+    size         = optional(number, 10)
+  })
 }

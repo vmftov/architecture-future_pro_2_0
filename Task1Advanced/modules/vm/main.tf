@@ -5,33 +5,20 @@ terraform {
       version = ">= 0.96.0"
     }
   }
-  required_version = ">= 0.13"
-}
-
-# network ################################
-
-resource "yandex_vpc_network" "network-1" {
-  name = var.network_name
-}
-
-resource "yandex_vpc_subnet" "subnet-1" {
-  name           = var.subnet_name
-  zone           = var.zone
-  network_id     = yandex_vpc_network.network-1.id
-  v4_cidr_blocks = var.subnet_v4_cidr_blocks
+  required_version = ">= 1.3"
 }
 
 # disk ###################################
 
 data "yandex_compute_image" "disk_image" {
-  family = var.disk_image_family
+  family = var.disk.image_family
 }
 
 resource "yandex_compute_disk" "boot-disk-1" {
-  name     = var.disk_name
-  type     = var.disk_type
+  name     = var.disk.name
+  type     = var.disk.type
   zone     = var.zone
-  size     = var.disk_size
+  size     = var.disk.size
   image_id = data.yandex_compute_image.disk_image.image_id
 }
 
@@ -52,7 +39,7 @@ resource "yandex_compute_instance" "vm" {
   }
 
   network_interface {
-    subnet_id = yandex_vpc_subnet.subnet-1.id
+    subnet_id = var.subnet_id
     nat       = var.nat
   }
 

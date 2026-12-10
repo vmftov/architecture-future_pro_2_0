@@ -30,7 +30,7 @@ output "disk_id" {
 
 output "subnet_name" {
   description = "Имя подсети"
-  value       = module.vm_module.subnet_name
+  value       = yandex_vpc_subnet.subnet-1.name
 }
 
 output "subnet_id" {

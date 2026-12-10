@@ -11,6 +11,7 @@ Task1Advanced/envs/stage/ed25519_key.pub
 
 **/terraform.tfstate
 **/terraform.tfstate.*
+*.tfstate*
 **/terraform.tfstate.d/
 **/.terraform/
 **/.terraform.lock.hcl
