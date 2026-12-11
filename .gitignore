@@ -1,13 +1,7 @@
-Task1Advanced/service_account_key.json
+**/service_account_key.json
 
-Task1Advanced/envs/dev/ed25519_key
-Task1Advanced/envs/dev/ed25519_key.pub
-
-Task1Advanced/envs/prod/ed25519_key
-Task1Advanced/envs/prod/ed25519_key.pub
-
-Task1Advanced/envs/stage/ed25519_key
-Task1Advanced/envs/stage/ed25519_key.pub
+**/ed25519_key
+**/ed25519_key.pub
 
 **/terraform.tfstate
 **/terraform.tfstate.*

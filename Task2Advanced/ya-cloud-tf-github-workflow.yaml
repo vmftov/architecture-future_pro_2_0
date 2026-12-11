@@ -1,0 +1,166 @@
+name: Practikum Terraform CI/CD
+
+on:
+    pull_request:
+        branches: [develop, stage, main]
+        paths:
+            - "Task2Advanced/**"
+            - ".github/workflows/ya-cloud-tf-github-workflow.yaml"
+    push:
+        branches: [develop, stage, main]
+        paths:
+            - "Task2Advanced/**"
+            - ".github/workflows/ya-cloud-tf-github-workflow.yaml"
+    workflow_dispatch:
+        inputs:
+            env:
+                description: "Среда"
+                required: true
+                type: choice
+                default: dev
+                options:
+                    - dev
+                    - stage
+                    - prod
+            action:
+                description: "Действие"
+                required: true
+                type: choice
+                default: plan
+                options:
+                    - plan
+                    - apply
+                    - destroy
+
+permissions:
+    contents: read
+
+jobs:
+    detect-env:
+        name: Detect Environment And Action
+        runs-on: ubuntu-latest
+        outputs:
+            env: ${{ steps.set-env.outputs.env }}
+            action: ${{ steps.set-env.outputs.action }}
+        steps:
+            - name: Resolve target environment and action
+              id: set-env
+              env:
+                  EVENT_NAME: ${{ github.event_name }}
+                  INPUT_ENV: ${{ inputs.env }}
+                  INPUT_ACTION: ${{ inputs.action }}
+                  BASE_REF: ${{ github.base_ref }}
+                  REF_NAME: ${{ github.ref_name }}
+              run: |
+                  if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+                    TARGET_ENV="$INPUT_ENV"
+                    TARGET_ACTION="$INPUT_ACTION"
+                  else
+                    if [ "$EVENT_NAME" = "pull_request" ]; then
+                      BRANCH="$BASE_REF"
+                      TARGET_ACTION="plan"
+                    else
+                      BRANCH="$REF_NAME"
+                      TARGET_ACTION="apply"
+                    fi
+
+                    case "$BRANCH" in
+                      main)  TARGET_ENV="prod" ;;
+                      stage) TARGET_ENV="stage" ;;
+                      develop|*)     TARGET_ENV="dev" ;;
+                    esac
+                  fi
+
+                  echo "Target environment: $TARGET_ENV"
+                  echo "Target action: $TARGET_ACTION"
+                  echo "env=$TARGET_ENV" >> "$GITHUB_OUTPUT"
+                  echo "action=$TARGET_ACTION" >> "$GITHUB_OUTPUT"
+
+    plan:
+        name: Plan (${{ needs.detect-env.outputs.env }})
+        needs: detect-env
+        runs-on: ubuntu-latest
+        concurrency:
+            group: terraform-${{ needs.detect-env.outputs.env }}
+            cancel-in-progress: false
+        defaults:
+            run:
+                working-directory: Task2Advanced
+        env:
+            TARGET_ENV: ${{ needs.detect-env.outputs.env }}
+            TARGET_ACTION: ${{ needs.detect-env.outputs.action }}
+            YC_SERVICE_ACCOUNT_KEY_FILE: ${{ secrets.YC_SERVICE_ACCOUNT_KEY_FILE }}
+            YC_CLOUD_ID: ${{ secrets.YC_CLOUD_ID }}
+            YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
+            AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Настройка Terraform
+              uses: hashicorp/setup-terraform@v3
+              with:
+                  terraform_version: 1.15.8
+
+            - name: Выполнение Init
+              run: terraform init -reconfigure -input=false -backend-config="envs/${TARGET_ENV}/backend.hcl"
+
+            - name: Выполнение Validate
+              run: terraform validate
+
+            - name: Выполнение Plan
+              run: |
+                  if [ "$TARGET_ACTION" = "destroy" ]; then
+                    terraform plan -destroy -input=false -var-file="envs/${TARGET_ENV}/terraform.tfvars" -out=tfplan
+                  else
+                    terraform plan -input=false -var-file="envs/${TARGET_ENV}/terraform.tfvars" -out=tfplan
+                  fi
+
+            - name: Сохранение результата Plan
+              if: needs.detect-env.outputs.action != 'plan'
+              uses: actions/upload-artifact@v4
+              with:
+                  name: tfplan-${{ needs.detect-env.outputs.env }}
+                  path: Task2Advanced/tfplan
+                  retention-days: 1
+
+    create-or-destroy:
+        name: ${{ needs.detect-env.outputs.action == 'destroy' && 'Destroy' || 'Apply' }} (${{ needs.detect-env.outputs.env }})
+        needs: [detect-env, plan]
+        if: needs.detect-env.outputs.action != 'plan'
+        runs-on: ubuntu-latest
+        environment: ${{ needs.detect-env.outputs.env }}
+        concurrency:
+            group: terraform-${{ needs.detect-env.outputs.env }}
+            cancel-in-progress: false
+        defaults:
+            run:
+                working-directory: Task2Advanced
+        env:
+            TARGET_ENV: ${{ needs.detect-env.outputs.env }}
+            YC_SERVICE_ACCOUNT_KEY_FILE: ${{ secrets.YC_SERVICE_ACCOUNT_KEY_FILE }}
+            YC_CLOUD_ID: ${{ secrets.YC_CLOUD_ID }}
+            YC_FOLDER_ID: ${{ secrets.YC_FOLDER_ID }}
+            AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+            AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Настройка Terraform
+              uses: hashicorp/setup-terraform@v3
+              with:
+                  terraform_version: 1.15.8
+
+            - name: Получение результатов Plan
+              uses: actions/download-artifact@v4
+              with:
+                  name: tfplan-${{ needs.detect-env.outputs.env }}
+                  path: Task2Advanced
+
+            - name: Выполнение Init
+              run: terraform init -reconfigure -input=false -backend-config="envs/${TARGET_ENV}/backend.hcl"
+
+            - name: Выполнение Apply
+              run: terraform apply -input=false tfplan
