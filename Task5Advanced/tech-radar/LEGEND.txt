@@ -1,0 +1,26 @@
+// Паттерны и практики
+"quadrant": 1, 
+
+// Платформы
+"quadrant": 2,
+
+// Инструменты
+"quadrant": 3,
+
+// Языки и фреймворки
+"quadrant": 0,
+
+
+
+
+// adopt
+"ring": 0,
+
+// trial
+"ring": 1,
+
+// assess
+"ring": 2,
+
+// hold
+"ring": 3,

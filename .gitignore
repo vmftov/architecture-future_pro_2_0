@@ -1,0 +1,11 @@
+**/service_account_key.json
+
+**/ed25519_key
+**/ed25519_key.pub
+
+**/terraform.tfstate
+**/terraform.tfstate.*
+*.tfstate*
+**/terraform.tfstate.d/
+**/.terraform/
+**/.terraform.lock.hcl
