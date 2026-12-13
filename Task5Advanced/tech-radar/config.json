@@ -31,7 +31,7 @@
         },
         {
             "quadrant": 1,
-            "ring": 1,
+            "ring": 0,
             "label": "Data Lineage",
             "active": true,
             "moved": 0
@@ -78,29 +78,15 @@
         },
         {
             "quadrant": 2,
-            "ring": 1,
+            "ring": 0,
             "label": "ClickHouse",
             "active": true,
             "moved": 0
         },
         {
             "quadrant": 2,
-            "ring": 1,
-            "label": "APISIX",
-            "active": true,
-            "moved": 0
-        },
-        {
-            "quadrant": 2,
-            "ring": 1,
+            "ring": 0,
             "label": "DataHub",
-            "active": true,
-            "moved": 0
-        },
-        {
-            "quadrant": 2,
-            "ring": 1,
-            "label": "Dremio",
             "active": true,
             "moved": 0
         },
@@ -114,6 +100,13 @@
         {
             "quadrant": 2,
             "ring": 1,
+            "label": "APISIX",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
             "label": "Project Nessie",
             "active": true,
             "moved": 0
@@ -121,7 +114,7 @@
         {
             "quadrant": 2,
             "ring": 1,
-            "label": "Apicurio Registry",
+            "label": "Trino",
             "active": true,
             "moved": 0
         },
@@ -142,7 +135,28 @@
         {
             "quadrant": 2,
             "ring": 1,
+            "label": "Yandex KMS",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 1,
             "label": "Yandex Lockbox",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 2,
+            "label": "Yandex Data Transfer",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 2,
+            "ring": 2,
+            "label": "Dremio",
             "active": true,
             "moved": 0
         },
@@ -181,28 +195,28 @@
         
         {
             "quadrant": 3,
-            "ring": 1,
+            "ring": 0,
             "label": "Apache Airflow",
             "active": true,
             "moved": 0
         },
         {
             "quadrant": 3,
-            "ring": 1,
-            "label": "Apache Spark",
-            "active": true,
-            "moved": 0
-        },
-        {
-            "quadrant": 3,
-            "ring": 1,
+            "ring": 0,
             "label": "DataLens",
             "active": true,
             "moved": 0
         },
         {
             "quadrant": 3,
-            "ring": 2,
+            "ring": 1,
+            "label": "dbt",
+            "active": true,
+            "moved": 0
+        },
+        {
+            "quadrant": 3,
+            "ring": 1,
             "label": "Apache Flink",
             "active": true,
             "moved": 0
@@ -217,7 +231,7 @@
         {
             "quadrant": 3,
             "ring": 2,
-            "label": "dbt",
+            "label": "Apache Spark",
             "active": true,
             "moved": 0
         },
